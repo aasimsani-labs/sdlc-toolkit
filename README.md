@@ -1,6 +1,6 @@
 # sdlc-toolkit
 
-A Claude Code plugin that runs a feature through the loop in Anthropic's [AI-Native SDLC Playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook). Each stage ends by committing one artifact under `docs/sdlc/<slug>/` in the target repo, and that commit starts the next stage. Agents with fresh context review every artifact: [EGM](https://github.com/google/elephant-goldfish-model) Goldfish reviewers check the documents, and [pr-review](https://github.com/aasimsani/pr-review) checks the code. The [testing toolkit](https://github.com/aasimsani/testing-toolkit) decides the tests in Plan, writes the ones that drive the code in Build, and writes the final ones, checks them all and audits the suite in Test. The [fv-toolkit](https://github.com/aasimsani/formal-verification-toolkit) checks a design's never-and-always claims in a model before any code exists, and Test checks them again in a second model written from the code.
+A Claude Code plugin that runs a feature through the loop in Anthropic's [AI-Native SDLC Playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook). Each stage ends by committing one artifact under `docs/sdlc/<slug>/` in the target repo, and that commit starts the next stage. Agents with fresh context review every artifact: [EGM](https://github.com/google/elephant-goldfish-model) Goldfish reviewers check the documents, and [pr-review](https://github.com/aasimsani-labs/pr-review) checks the code. The [testing toolkit](https://github.com/aasimsani-labs/testing-toolkit) decides the tests in Plan, writes the ones that drive the code in Build, and writes the final ones, checks them all and audits the suite in Test. The [fv-toolkit](https://github.com/aasimsani-labs/formal-verification-toolkit) checks a design's never-and-always claims in a model before any code exists, and Test checks them again in a second model written from the code.
 
 ```
 intent → spec → RFC → plan → build → test → ship → ADR → maintain
@@ -25,7 +25,7 @@ intent → spec → RFC → plan → build → test → ship → ADR → maintai
 ## Install
 
 ```bash
-claude plugin marketplace add aasimsani/sdlc-toolkit
+claude plugin marketplace add aasimsani-labs/sdlc-toolkit
 claude plugin install sdlc@sdlc-toolkit
 ```
 
@@ -38,10 +38,10 @@ The stages call five other plugins. The marketplace has a second plugin, `sdlc-s
 | Plugin | Marketplace source | The loop uses it for |
 |---|---|---|
 | `egm@egm` | `google/elephant-goldfish-model` | The Goldfish review of each document |
-| `pr-review@aasimsani-pr-review`, 1.3.0 or later | `aasimsani/pr-review` | Code review in a fresh session |
+| `pr-review@aasimsani-pr-review`, 1.3.0 or later | `aasimsani-labs/pr-review` | Code review in a fresh session |
 | `ponytail@ponytail` | `DietrichGebert/ponytail` | The smallest plan and the smallest code |
-| `testing-toolkit@testing-toolkit`, 0.1.2 or later | `aasimsani/testing-toolkit` | Deciding, writing and auditing the tests |
-| `fv-toolkit@formal-verification-toolkit` | `aasimsani/formal-verification-toolkit` | Formal checks of a design's claims |
+| `testing-toolkit@testing-toolkit`, 0.1.2 or later | `aasimsani-labs/testing-toolkit` | Deciding, writing and auditing the tests |
+| `fv-toolkit@formal-verification-toolkit` | `aasimsani-labs/formal-verification-toolkit` | Formal checks of a design's claims |
 
 - **Installing.** `claude plugin install sdlc-stack@sdlc-toolkit` installs each dependency whose marketplace is already added. Adding a missing marketplace then installs its plugin without another command.
 - **Checking.** `claude plugin list` shows the stack as `enabled`, or as `failed to load` with the name of the dependency that's missing or too old.
@@ -127,10 +127,10 @@ flowchart TB
 |---|---|---|
 | 🟦 | [EGM](https://github.com/google/elephant-goldfish-model) | Goldfish reviewers read each document with no memory of the conversation that produced it |
 | 🟥 | The `rfc` skill | Writes the RFC, and later the ADR, as an HTML page a reviewer can read |
-| 🟩 | [Testing toolkit](https://github.com/aasimsani/testing-toolkit) | Decides the tests in Plan, writes the Build tests before the code, and in Test writes the final tests, checks them all and audits the suite |
+| 🟩 | [Testing toolkit](https://github.com/aasimsani-labs/testing-toolkit) | Decides the tests in Plan, writes the Build tests before the code, and in Test writes the final tests, checks them all and audits the suite |
 | 🟨 | [ponytail](https://github.com/DietrichGebert/ponytail) | Keeps the plan and the code as small as they can be |
-| 🟫 | [fv-toolkit](https://github.com/aasimsani/formal-verification-toolkit) | Checks a design's claims in a model at RFC, models the code afresh in Test through this plugin's `fv-verifier` subagent, and keeps the models in step in Maintain |
-| 🟪 | [pr-review](https://github.com/aasimsani/pr-review) | Reviews code in a fresh session that has none of the build session's context |
+| 🟫 | [fv-toolkit](https://github.com/aasimsani-labs/formal-verification-toolkit) | Checks a design's claims in a model at RFC, models the code afresh in Test through this plugin's `fv-verifier` subagent, and keeps the models in step in Maintain |
+| 🟪 | [pr-review](https://github.com/aasimsani-labs/pr-review) | Reviews code in a fresh session that has none of the build session's context |
 | ⬜ | This plugin, or whatever the session has | The `verifier` subagent and the `demo` skill are this plugin's own. Policy skills and observability tools come from the session. |
 
 Every stage ends at the same gate, where a human approves the artifact. Superpowers and agent-skills aren't in the diagram, because the loop doesn't call them. [`references/companions.md`](plugins/sdlc/references/companions.md) says which of their skills help with one step.
@@ -345,7 +345,7 @@ The loop borrows from other people's work. Each row says what it took.
 | [ponytail](https://github.com/DietrichGebert/ponytail) | The ladder in Plan, the mode in Build, the review lens, and the audit in Maintain |
 | Anthropic's [context-engineering post](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/) | Loading the plugin's text in layers, so a session pays only for the stage it runs |
 
-The [testing toolkit](https://github.com/aasimsani/testing-toolkit) and the [fv-toolkit](https://github.com/aasimsani/formal-verification-toolkit) list their own sources. The fv-toolkit's are in its `NOTICE.md`.
+The [testing toolkit](https://github.com/aasimsani-labs/testing-toolkit) and the [fv-toolkit](https://github.com/aasimsani-labs/formal-verification-toolkit) list their own sources. The fv-toolkit's are in its `NOTICE.md`.
 
 ## Extending
 
@@ -353,7 +353,7 @@ Most extensions are a markdown file in the target repo or one line in `sdlc.yaml
 
 ### Code-review perspectives (pr-review)
 
-pr-review gives each review one **panel**, which says who reviews, and any number of **lenses**, which add a reviewer or rules. The [pr-review README](https://github.com/aasimsani/pr-review#extending-perspectives) covers the files themselves. The loop picks them up from three places:
+pr-review gives each review one **panel**, which says who reviews, and any number of **lenses**, which add a reviewer or rules. The [pr-review README](https://github.com/aasimsani-labs/pr-review#extending-perspectives) covers the files themselves. The loop picks them up from three places:
 
 | Where | Applies to | Example |
 |---|---|---|
@@ -393,7 +393,7 @@ The audit is the stage's last change to the tests. It runs before the verify com
 
 ### Formal checks (fv-toolkit)
 
-The [fv-toolkit](https://github.com/aasimsani/formal-verification-toolkit) settles a claim that says never, always, at most once or exactly once, by trying every ordering or every small structure in a model. Most features have no such claim, and its triage says so in one paragraph.
+The [fv-toolkit](https://github.com/aasimsani-labs/formal-verification-toolkit) settles a claim that says never, always, at most once or exactly once, by trying every ordering or every small structure in a model. Most features have no such claim, and its triage says so in one paragraph.
 
 | Stage | What happens | Where the result goes |
 |---|---|---|
